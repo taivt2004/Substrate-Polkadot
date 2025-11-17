@@ -1,0 +1,26 @@
+# Rust
+target/
+**/target/
+
+# Substrate build artifacts
+runtime/wasm/target/
+*.wasm
+
+# Node data
+data/
+node/data/
+
+# Logs
+*.log
+
+# WASM build caches
+**/*.wasm.*
+**/*.compact.wasm
+**/*.wast
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
