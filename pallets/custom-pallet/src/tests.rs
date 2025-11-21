@@ -141,7 +141,7 @@ fn user_interactions_increment() {
         assert_ok!(CustomPallet::decrement(RuntimeOrigin::signed(1), 2));
 
         // Check if the user interactions are correctly tracked
-        assert_eq!(UserInteractions::<Test>::get(1).unwrap_or(0), 2); // User should have 2 interactions
+        assert_eq!(UserInteractions::<Test>::get(1), 2);
     });
 }
 
@@ -150,15 +150,17 @@ fn user_interactions_increment() {
 fn user_interactions_overflow() {
     new_test_ext().execute_with(|| {
         System::set_block_number(1);
-        // Initialize counter value to 0
         assert_ok!(CustomPallet::set_counter_value(RuntimeOrigin::root(), 0));
 
-        // Set user interactions to max value (u32::MAX)
+        // Set user interactions to max value
         UserInteractions::<Test>::insert(1, u32::MAX);
-        // Ensure that incrementing by 5 fails due to overflow in user interactions
-        assert_noop!(
-            CustomPallet::increment(RuntimeOrigin::signed(1), 5),
-            Error::<Test>::UserInteractionOverflow // Expecting UserInteractionOverflow error
+
+        // Khi tăng thêm → phải bị lỗi overflow
+        let result = CustomPallet::increment(RuntimeOrigin::signed(1), 5);
+        assert!(result.is_err());
+        assert_eq!(
+            result.unwrap_err(),
+            DispatchError::from(Error::<Test>::UserInteractionOverflow)
         );
     });
 }

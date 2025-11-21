@@ -17,8 +17,12 @@ use crate::weights::WeightInfo;
 #[frame::pallet]
 pub mod pallet {
     use super::*;
-    use frame::prelude::*;
+    use frame::{
+        pallet,
+        prelude::{CountedStorageMap, ValueQuery, *},
+    };
     #[pallet::pallet]
+    
     pub struct Pallet<T>(_);
 
     // Configuration trait for the pallet.
@@ -65,11 +69,14 @@ pub mod pallet {
 
     /// Storage for the current value of the counter.
     #[pallet::storage]
-    pub type CounterValue<T> = StorageValue<_, u32>;
+    #[pallet::getter(fn counter)]
+    pub type CounterValue<T> = StorageValue<_, u32, ValueQuery>; // ← ValueQuery + getter
 
     /// Storage map to track the number of interactions performed by each account.
     #[pallet::storage]
-    pub type UserInteractions<T: Config> = StorageMap<_, Twox64Concat, T::AccountId, u32>;
+    #[pallet::getter(fn user_interactions)]
+    pub type UserInteractions<T: Config> =
+        CountedStorageMap<_, Blake2_128Concat, T::AccountId, u32, ValueQuery>;
 
     #[pallet::error]
     pub enum Error<T> {
@@ -93,6 +100,10 @@ pub mod pallet {
         /// - `new_value`: The new value to set for the counter.
         ///
         /// Emits `CounterValueSet` event when successful.
+        /// 
+        
+        /// Public getter - frontend/offchain worker dùng
+    
         #[pallet::call_index(0)]
         #[pallet::weight(T::WeightInfo::set_counter_value())]
         pub fn set_counter_value(origin: OriginFor<T>, new_value: u32) -> DispatchResult {
@@ -124,7 +135,7 @@ pub mod pallet {
         pub fn increment(origin: OriginFor<T>, amount_to_increment: u32) -> DispatchResult {
             let who = ensure_signed(origin)?;
 
-            let current_value = CounterValue::<T>::get().unwrap_or(0);
+            let current_value = Self::counter();
 
             let new_value = current_value
                 .checked_add(amount_to_increment)
@@ -137,13 +148,8 @@ pub mod pallet {
 
             CounterValue::<T>::put(new_value);
 
-            UserInteractions::<T>::try_mutate(&who, |interactions| -> Result<_, Error<T>> {
-                let new_interactions = interactions
-                    .unwrap_or(0)
-                    .checked_add(1)
-                    .ok_or(Error::<T>::UserInteractionOverflow)?;
-                *interactions = Some(new_interactions); // Store the new value.
-
+            UserInteractions::<T>::try_mutate(&who, |count| -> DispatchResult {
+                *count = count.checked_add(1).ok_or(Error::<T>::UserInteractionOverflow)?;
                 Ok(())
             })?;
 
@@ -168,7 +174,7 @@ pub mod pallet {
         pub fn decrement(origin: OriginFor<T>, amount_to_decrement: u32) -> DispatchResult {
             let who = ensure_signed(origin)?;
 
-            let current_value = CounterValue::<T>::get().unwrap_or(0);
+            let current_value = Self::counter();
 
             let new_value = current_value
                 .checked_sub(amount_to_decrement)
@@ -176,13 +182,8 @@ pub mod pallet {
 
             CounterValue::<T>::put(new_value);
 
-            UserInteractions::<T>::try_mutate(&who, |interactions| -> Result<_, Error<T>> {
-                let new_interactions = interactions
-                    .unwrap_or(0)
-                    .checked_add(1)
-                    .ok_or(Error::<T>::UserInteractionOverflow)?;
-                *interactions = Some(new_interactions); // Store the new value.
-
+            UserInteractions::<T>::try_mutate(&who, |count| -> DispatchResult {
+                *count = count.checked_add(1).ok_or(Error::<T>::UserInteractionOverflow)?;
                 Ok(())
             })?;
 
@@ -209,7 +210,7 @@ pub mod pallet {
             let who = ensure_signed(origin)?;
 
             // Lấy giá trị hiện tại (mặc định 0 nếu chưa có)
-            let current_value = CounterValue::<T>::get().unwrap_or(0);
+            let current_value = Self::counter();
 
             // Tăng lên 1
             let new_value = current_value
@@ -225,13 +226,8 @@ pub mod pallet {
             CounterValue::<T>::put(new_value);
 
             // Ghi nhận tương tác
-            UserInteractions::<T>::try_mutate(&who, |interactions| -> Result<(), Error<T>> {
-                let new_interactions = interactions
-                    .unwrap_or(0)
-                    .checked_add(1)
-                    .ok_or(Error::<T>::UserInteractionOverflow)?;
-
-                *interactions = Some(new_interactions);
+            UserInteractions::<T>::try_mutate(&who, |count| -> DispatchResult {
+                *count = count.checked_add(1).ok_or(Error::<T>::UserInteractionOverflow)?;
                 Ok(())
             })?;
 
@@ -245,4 +241,11 @@ pub mod pallet {
             Ok(())
         }
     }
+    // Public helper – rất hay dùng trong frontend, offchain worker, hoặc pallet khác
+    impl<T: Config> Pallet<T> {
+        pub fn total_unique_users() -> u32 {
+            UserInteractions::<T>::count()
+        }
+    }
+       
 }
