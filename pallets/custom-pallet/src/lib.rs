@@ -241,7 +241,7 @@ pub mod pallet {
             Ok(())
         }
     }
-    // Public helper – rất hay dùng trong frontend, offchain worker, hoặc pallet khác
+    // Public helper
     impl<T: Config> Pallet<T> {
         pub fn total_unique_users() -> u32 {
             UserInteractions::<T>::count()
