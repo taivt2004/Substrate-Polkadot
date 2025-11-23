@@ -344,3 +344,8 @@ impl custom_pallet::Config for Runtime {
     type CounterMaxValue = CounterMaxValue;
     type WeightInfo = custom_pallet::weights::SubstrateWeight<Runtime>;
 }
+
+impl tightly_coupling_pallet::Config for Runtime {
+    type RuntimeEvent = RuntimeEvent;
+    type WeightInfo = tightly_coupling_pallet::weights::SubstrateWeight<Runtime>;
+}
