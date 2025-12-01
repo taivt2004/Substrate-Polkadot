@@ -8,9 +8,9 @@ edition = "2021"
 [workspace]
 default-members = ["pallets/template", "runtime"]
 members = [
-    "node", "pallets/custom-pallet", 
-    "pallets/template", "pallets/tightly-coupling",
-    "runtime",
+    "node", "pallets/custom-pallet", "pallets/student-pallet", 
+    "pallets/template", "pallets/tightly-coupling", "pallets/todo-pallet",
+    "runtime", 
 ]
 resolver = "2"
 

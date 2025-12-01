@@ -10030,8 +10030,10 @@ dependencies = [
  "scale-info",
  "serde_json",
  "smallvec",
+ "student-pallet",
  "substrate-wasm-builder",
  "tightly-coupling-pallet",
+ "todo-pallet",
 ]
 
 [[package]]
@@ -17189,6 +17191,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "student-pallet"
+version = "0.1.0"
+dependencies = [
+ "parity-scale-codec",
+ "polkadot-sdk-frame",
+ "scale-info",
+]
+
+[[package]]
 name = "subkey"
 version = "24.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -17867,6 +17878,15 @@ name = "tinyvec_macros"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
+
+[[package]]
+name = "todo-pallet"
+version = "0.1.0"
+dependencies = [
+ "parity-scale-codec",
+ "polkadot-sdk-frame",
+ "scale-info",
+]
 
 [[package]]
 name = "tokio"

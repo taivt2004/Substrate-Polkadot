@@ -23,6 +23,7 @@
 //
 // For more information, please refer to <http://unlicense.org>
 
+
 /// ******* Thong *********
 // Local module imports
 use super::OriginCaller;
@@ -348,4 +349,26 @@ impl custom_pallet::Config for Runtime {
 impl tightly_coupling_pallet::Config for Runtime {
     type RuntimeEvent = RuntimeEvent;
     type WeightInfo = tightly_coupling_pallet::weights::SubstrateWeight<Runtime>;
+}
+
+
+//student
+impl student_pallet::Config for Runtime {
+    type RuntimeEvent = RuntimeEvent;
+    type MaxNameLength = MaxNameLength;
+    type MaxStudents = MaxStudents;
+}
+parameter_types! {
+    pub const MaxNameLength: u32 = 32;
+    pub const MaxStudents: u32 = 1_000;
+}
+
+//todo
+impl todo_pallet::Config for Runtime {
+    type RuntimeEvent = RuntimeEvent;
+    type MaxDescriptionLength = MaxDescriptionLength;
+}
+
+parameter_types! {
+    pub const MaxDescriptionLength: u32 = 128;
 }

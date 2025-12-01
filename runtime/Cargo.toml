@@ -29,7 +29,8 @@ serde_json = { workspace = true, default-features = false, features = ["alloc"] 
 smallvec = { workspace = true, default-features = true }
 custom-pallet = { path = "../pallets/custom-pallet", default-features = false }
 tightly-coupling-pallet = { path = "../pallets/tightly-coupling", default-features = false }
-
+student-pallet = { path = "../pallets/student-pallet", default-features = false }
+todo-pallet = { path = "../pallets/todo-pallet", default-features = false }
 [features]
 default = ["std"]
 std = [
@@ -43,6 +44,8 @@ std = [
 	"substrate-wasm-builder",
 	"custom-pallet/std",
 	"tightly-coupling-pallet/std",
+	"student-pallet/std",
+	"todo-pallet/std"
 ]
 
 runtime-benchmarks = [

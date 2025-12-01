@@ -303,7 +303,7 @@ mod runtime {
     #[runtime::pallet_index(24)]
     pub type AuraExt = cumulus_pallet_aura_ext;
 
-    // XCM helpers.
+    // XCM helpers.     
     #[runtime::pallet_index(30)]
     pub type XcmpQueue = cumulus_pallet_xcmp_queue;
     #[runtime::pallet_index(31)]
@@ -325,6 +325,12 @@ mod runtime {
 
     #[runtime::pallet_index(53)]
     pub type TightlyCouplingPallet = tightly_coupling_pallet;
+
+    #[runtime::pallet_index(54)]
+    pub type StudentPallet = student_pallet;
+
+    #[runtime::pallet_index(55)]
+    pub type TodoPallet = todo_pallet;
 }
 
 #[docify::export(register_validate_block)]

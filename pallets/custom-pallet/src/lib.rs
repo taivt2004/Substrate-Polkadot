@@ -8,8 +8,7 @@ mod mock;
 #[cfg(test)]
 mod tests;
 
-#[cfg(feature = "runtime-benchmarks")]
-mod benchmarking;
+
 
 pub mod weights;
 use crate::weights::WeightInfo;
@@ -91,7 +90,7 @@ pub mod pallet {
     }
 
     #[pallet::call]
-
+    
     impl<T: Config> Pallet<T> {
         /// Set the value of the counter.
         ///
@@ -108,7 +107,7 @@ pub mod pallet {
         #[pallet::weight(T::WeightInfo::set_counter_value())]
         pub fn set_counter_value(origin: OriginFor<T>, new_value: u32) -> DispatchResult {
             ensure_root(origin)?;
-
+            
             ensure!(
                 new_value <= T::CounterMaxValue::get(),
                 Error::<T>::CounterValueExceedsMax

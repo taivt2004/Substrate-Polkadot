@@ -1,6 +1,8 @@
 #![cfg_attr(not(feature = "std"), no_std)]
 
 pub use pallet::*;
+use frame::prelude::*;
+
 #[cfg(test)]
 mod mock;
 
